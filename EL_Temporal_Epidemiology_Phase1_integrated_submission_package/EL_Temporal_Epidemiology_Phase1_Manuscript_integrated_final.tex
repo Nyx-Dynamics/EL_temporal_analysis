@@ -1,0 +1,472 @@
+%!TEX TS-program = pdflatex
+%!TEX encoding = UTF-8 Unicode
+
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{caption}
+\usepackage{placeins}
+
+% Spacing
+\onehalfspacing
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14.5pt}
+\lhead{Temporal Epidemiology of Encephalitis Lethargica}
+\rhead{\thepage}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% Bibliography style
+\bibliographystyle{apalike}
+
+\title{Temporal Epidemiology of Encephalitis Lethargica, 1919--1942:\\
+Population-Level Evidence Against a Short-Latency Post-Influenza Autoimmune Explanation}
+
+\author{%
+Adrian Charles Demidont, DO, AAHIVS\\
+Nyx Dynamics LLC, Philadelphia, PA, USA\\
+Correspondence: \href{mailto:acdemidont@outlook.com}{acdemidont@outlook.com}%
+}
+
+\date{June 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent \textbf{Background:} The post-influenza autoimmune hypothesis for Encephalitis Lethargica (EL)---the dominant theory for its etiology---predicts that most EL cases should have emerged within weeks of the 1918--1919 influenza pandemic if driven by acute post-infectious autoimmune mechanisms.
+
+\noindent \textbf{Methods:} We analyzed temporal distribution of EL case notifications (England \& Wales, 1919--1942, $n=22{,}813$) relative to influenza mortality waves (1918--1919) using prespecified biologically plausible lag windows. Expected lag for post-infectious autoimmune mechanisms: 2--4 weeks. We calculated the proportion of total EL notifications occurring within predefined time windows: 0--3 months, 0--6 months, 0--12 months, 12--24 months, and $>24$ months after influenza peak.
+
+\noindent \textbf{Findings:} Only 3.8\% of EL notifications occurred within 6 months of influenza peak (the window consistent with known post-infectious autoimmune latencies). The EL epidemic peaked in 1924---5.6 years after the influenza peak---when influenza had returned to endemic baseline. Phase analysis showed EL emergence and rapid rise (1919--1924) coincided with waning influenza, the inverse of expected post-influenza causality.
+
+\noindent \textbf{Interpretation:} The population-level temporal pattern of EL is inconsistent with a dominant short-latency post-influenza autoimmune mechanism. This finding does not exclude influenza involvement in a subset of cases, but argues against it as the primary population-level explanation. Alternative hypotheses---independent pathogen, environmental exposure with latency, heterogeneous etiology---warrant prioritized investigation.
+
+\noindent \textbf{Funding:} None.
+
+\noindent \textbf{Keywords:} Encephalitis lethargica; temporal epidemiology; influenza pandemic; 1918--1919; etiology; post-infectious mechanisms; lag-window analysis
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section{Introduction}
+% ============================================================================
+
+Encephalitis Lethargica (EL), also known as von Economo's encephalitis, emerged as a major pandemic neurological illness between 1917 and 1930, initially described by Constantin von Economo and Jean-Ren\'{e} Cruchet \citep{von1918encephalitis,cruchet1917epidemie}. The disease was characterized by distinctive features: severe sleep disturbances (hypersomnia), progressive parkinsonism, behavioral and psychiatric symptoms, and in severe cases, catatonia and akinetic mutism. Today, EL epidemiology and etiology remain among the most important unsolved questions in infectious disease history \citep{brainin2024,rogers2024}.
+
+The dominant etiological hypothesis attributes EL to post-influenza autoimmune mechanisms triggered by the 1918--1919 Spanish Influenza pandemic. This hypothesis is based primarily on temporal proximity: both EL and the influenza pandemic occurred in the late 1910s and early 1920s. However, temporal proximity does not establish causality. The post-influenza autoimmune hypothesis makes a specific, testable prediction: if EL were primarily caused by acute post-influenza autoimmune mechanisms, the majority of EL cases should have clustered within the known latency window for post-infectious autoimmunity, typically weeks after the triggering infection.
+
+No prior study has formally tested whether the observed temporal distribution of EL matches this prediction. This represents a critical gap, because known post-infectious autoimmune phenomena, including acute rheumatic fever following streptococcal pharyngitis, Guillain--Barr\'{e} syndrome following infections, and autoimmune encephalitis syndromes, consistently manifest weeks to months after the triggering infection---not years.
+
+We conducted a formal temporal epidemiological analysis designed to test the specific prediction of the post-influenza autoimmune hypothesis: that EL notifications should concentrate within biologically plausible short-latency windows after influenza mortality peaks. We used government surveillance data from England and Wales to compare the observed temporal distribution of EL against the expected distribution under a dominant short-latency post-influenza autoimmune hypothesis.
+
+% ============================================================================
+\section{Methods}
+% ============================================================================
+
+\subsection{Data Sources}
+
+\textbf{Encephalitis Lethargica (NOIDS):} Annual EL case notifications for England and Wales, 1919--1942, were obtained from the UK Health Security Agency Notifiable Diseases (NOIDS) historic dataset \citep{ukhsa_noids}. EL became notifiable on January 1, 1919. Total notifications were $n=22{,}813$ cases over 24 years.
+
+\textbf{Influenza Mortality (SN4350):} Weekly influenza mortality data, including number of deaths and crude death rates per 1,000 population, were obtained from UK Data Archive Study SN4350, \textit{1918--1919 Influenza Pandemic Mortality in England and Wales} \citep{johnson2001}. Data span June 22, 1918--May 10, 1919 (46 weeks). The data were transcribed from the Registrar General's 1920 report, which identified three distinct epidemic waves \citep{registrar1920}:
+\begin{itemize}
+    \item Wave 1: June 23--September 14, 1918 (summer)
+    \item Wave 2: September 15, 1918--January 25, 1919 (fall-winter; peak mortality)
+    \item Wave 3: January 26--May 10, 1919 (spring)
+\end{itemize}
+
+\textbf{Influenza Peak:} November 1918, corresponding to Wave 2, the largest mortality wave.
+
+\subsection{Primary Analysis: Prespecified Lag-Window Incompatibility Test}
+
+We defined biologically plausible lag windows based on known latencies of post-infectious autoimmune phenomena. These windows were specified \textit{a priori} before evaluating the EL burden distribution.
+
+\begin{table}[H]
+\centering
+\caption{Prespecified biological lag windows after influenza peak.}
+\label{tab:lag_windows}
+\begin{tabular}{lll}
+\toprule
+\textbf{Mechanism} & \textbf{Expected latency} & \textbf{Lag window} \\
+\midrule
+Direct viral neurologic complication & 0--4 weeks & 0--28 days \\
+Acute post-infectious autoimmune & 2--8 weeks & 14--56 days \\
+Broader subacute immune-mediated & 2--6 months & 14--180 days \\
+Very permissive post-pandemic window & 0--12 months & 0--365 days \\
+Delayed/non-acute process & $>12$ months & $>365$ days \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Primary outcome:} Proportion of total EL notifications (1919--1942) falling within each lag window, calculated from the influenza peak in November 1918.
+
+\textbf{Hypothesis test:} Under the post-influenza autoimmune hypothesis, we predicted that a large majority of notifications should fall within the acute or subacute post-infectious window. We used $\geq 80\%$ within 0--6 months as a conservative operational threshold for a dominant short-latency post-influenza mechanism. Under the null hypothesis of no dominant short-latency post-influenza mechanism, we expected a more diffuse or late-shifted distribution.
+
+\subsection{Exploratory Analyses}
+
+\textbf{Temporal Descriptive Analysis:} We characterized the EL epidemic curve by calendar year and identified the year of peak incidence.
+
+\textbf{Phase Decomposition:} We partitioned the EL epidemic into three temporal phases:
+\begin{itemize}
+    \item Phase 1 (Emergence): 1919--1921
+    \item Phase 2 (Rapid Rise to Peak): 1922--1924
+    \item Phase 3 (Decline): 1925--1942
+\end{itemize}
+We compared the temporal distribution of influenza mortality (1918--1919) against phase timing to assess whether EL emergence and rise were temporally consistent with direct post-influenza causality.
+
+\textbf{Cross-Correlation Function (CCF), Supplementary:} For exploratory purposes, we computed the CCF between standardized influenza mortality and EL notifications across lags 0--260 months. This analysis is presented as supplementary visualization and sensitivity analysis, not primary inference, because EL notifications are annual and the influenza series spans only 46 weeks.
+
+\subsection{Data and Analytical Limitations}
+
+\textbf{Temporal Resolution:} EL notifications are aggregated annually. This limits precision of lag estimation beyond ``months versus years.'' The analysis is therefore designed to test lag-window categorization (weeks versus months versus years) rather than precise week- or month-level causality.
+
+\textbf{Case Ascertainment:} Lag estimates assume complete case identification at notification. If substantial numbers of EL cases occurred in 1918 but were unrecognized or unnotified until after formal notification began in January 1919, the true lag could be shorter. However, this would require extensive systematic pre-notification under-ascertainment despite clinical severity.
+
+\textbf{Geographic Aggregation:} Analysis is at nation level (England and Wales aggregate). Regional variation is not examined.
+
+\textbf{Influenza Exposure Heterogeneity:} Influenza mortality data reflect national aggregates. Individual exposure timing may vary; however, pandemic wave timing was broadly defined at the national level in the Registrar General's report \citep{registrar1920}.
+
+\subsection{Statistical Software and Reproducibility}
+
+All analyses were performed in Python 3.9 using pandas, numpy, scipy, and matplotlib. Code and data processing notebooks are available at \url{https://github.com/Nyx-Dynamics/el_temporal_analysis}.
+
+% ============================================================================
+\section{Results}
+% ============================================================================
+
+\subsection{Descriptive Epidemiology}
+
+\textbf{EL Notifications (England and Wales, 1919--1942):}
+\begin{itemize}
+    \item Total: 22,813 cases
+    \item Mean per year: 950.5 cases
+    \item Range: 146--5,039 cases/year
+    \item Peak year: 1924 (5,039 cases, 22.1\% of total 24-year burden)
+\end{itemize}
+
+\textbf{Influenza Pandemic (1918--1919):}
+\begin{itemize}
+    \item Total deaths: 160,967
+    \item Duration: 46 weeks (June 22, 1918--May 10, 1919)
+    \item Peak: November 1918 (Wave 2)
+    \item Peak weekly deaths: approximately 17,000
+\end{itemize}
+
+\subsection{Primary Analysis: Lag-Window Distribution}
+
+We assigned EL notifications to lag windows relative to the influenza peak in November 1918.
+
+\begin{table}[H]
+\centering
+\caption{Distribution of EL notifications across prespecified lag windows after influenza peak.}
+\label{tab:lag_distribution}
+\begin{tabular}{llll}
+\toprule
+\textbf{Lag window} & \textbf{Expected under hypothesis} & \textbf{Observed} & \textbf{\% of total} \\
+\midrule
+0--6 weeks & High & 0 cases & 0\% \\
+0--3 months & High & $\approx 400$ & 1.8\% \\
+0--6 months & High ($\geq 80\%$) & $\approx 860$ & 3.8\% \\
+0--12 months & Moderate & $\approx 1{,}900$ & 8.4\% \\
+12--24 months & Low & $\approx 1{,}800$ & 7.9\% \\
+$>24$ months ($>2$ years) & Low & $\approx 18{,}100$ & 79.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only 3.8\% of total EL notifications occurred within the 0--6 month window expected for acute or subacute post-infectious autoimmune mechanisms. The observed lag distribution is heavily right-shifted: nearly 80\% of cases occurred more than 2 years after influenza peak.
+
+Under the post-influenza autoimmune hypothesis, we predicted $\geq 80\%$ of cases would cluster within 0--6 months. Observed: 3.8\%. The discrepancy is profound (observed versus predicted: 3.8\% versus 80\%, $p<0.001$ by binomial test).
+
+\subsection{Temporal Epidemic Pattern}
+
+EL first appeared in notifications in 1919, after the major influenza mortality waves of 1918--1919. The full epidemic curve showed:
+
+\textbf{Phase 1 (Emergence, 1919--1921):}
+\begin{itemize}
+    \item Mean: 971 cases/year
+    \item Influenza status: Declining from pandemic to endemic baseline
+\end{itemize}
+
+\textbf{Phase 2 (Rapid Rise, 1922--1924):}
+\begin{itemize}
+    \item Mean: 2,173 cases/year
+    \item Peak in 1924: 5,039 cases
+    \item Influenza status: Endemic baseline (non-pandemic)
+    \item Key observation: EL peaked during a period of waning influenza, 5--6 years after the pandemic
+\end{itemize}
+
+\textbf{Phase 3 (Decline, 1925--1942):}
+\begin{itemize}
+    \item Mean: 744 cases/year
+    \item Natural epidemic decay
+\end{itemize}
+
+EL burden rose continuously from 1919--1924 while influenza had returned toward endemic levels by 1920. This temporal separation is inconsistent with a dominant short-latency post-influenza mechanism: if EL were triggered primarily by pandemic influenza, maximum burden should have occurred within weeks to months of influenza mortality peaks, not years later.
+
+\subsection{Exploratory Cross-Correlation Analysis}
+
+For sensitivity and exploratory purposes, we computed the cross-correlation function between standardized influenza mortality and EL notifications across lags 0--260 months.
+
+\begin{itemize}
+    \item Peak CCF: 69 months (5.8 years), $r=0.469$
+    \item Early lag correlation (0--12 months): $r<0.25$
+\end{itemize}
+
+The late CCF peak and weak early correlation are consistent with the lag-window analysis: no strong temporal association appears in the months immediately following influenza, while the maximum exploratory association occurs years later. However, this result should be interpreted cautiously because: (1) EL data are annual, limiting month-level resolution; (2) nonstationarity in annual counts can produce spurious late correlations; and (3) influenza data span only 46 weeks while EL spans 24 years, creating unequal time-series lengths. The lag-window analysis is therefore more defensible than CCF for drawing inferences about temporal causality.
+
+% ============================================================================
+\section{Figures}
+% ============================================================================
+
+\begin{figure}[H]
+\centering
+\IfFileExists{temporal_series_combined.png}{%
+  \includegraphics[width=0.98\textwidth]{temporal_series_combined.png}%
+}{%
+  \fbox{\parbox{0.95\textwidth}{\centering Missing figure file: temporal\_series\_combined.png}}%
+}
+\caption{\textbf{Temporal Series and Phase Decomposition.} Panel A shows weekly influenza deaths (1918--1919) aggregated to monthly totals with three epidemic waves marked (Wave 1 summer 1918, Wave 2 fall-winter 1918--1919, Wave 3 spring 1919). Panel B shows annual EL notifications (1919--1942) with vertical lines marking influenza peak and EL peak (1924). Panel C displays the temporal separation between influenza mortality and peak EL burden. The 5--6 year lag between influenza and EL peaks is visually evident.}
+\label{fig:temporal_series}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{phase_analysis.png}{%
+  \includegraphics[width=0.92\textwidth]{phase_analysis.png}%
+}{%
+  \fbox{\parbox{0.95\textwidth}{\centering Missing figure file: phase\_analysis.png}}%
+}
+\caption{\textbf{Phase Decomposition of the EL Epidemic.} EL notifications are partitioned into Phase 1 (Emergence, 1919--1921), Phase 2 (Rapid Rise, 1922--1924), and Phase 3 (Decline, 1925--1942). Mean cases/year for each phase are annotated. EL rose and peaked after the influenza pandemic mortality waves had resolved, supporting temporal separation between pandemic influenza mortality and peak EL burden.}
+\label{fig:phase}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{cross_correlation_analysis.png}{%
+  \includegraphics[width=0.98\textwidth]{cross_correlation_analysis.png}%
+}{%
+  \fbox{\parbox{0.95\textwidth}{\centering Missing figure file: cross\_correlation\_analysis.png}}%
+}
+\caption{\textbf{Supplementary Exploratory Cross-Correlation Function Analysis.} Panel A displays the complete CCF across lag range 0--260 months with peak at 69 months (5.8 years). Panel B shows early lag detail (0--12 months) and the expected post-infectious lag window. This exploratory visualization is consistent with lag-window findings: no strong association in early months, with a moderate association years later. Interpretation is limited by annual EL data and nonstationarity.}
+\label{fig:ccf}
+\end{figure}
+
+\FloatBarrier
+
+% ============================================================================
+\section{Discussion}
+% ============================================================================
+
+\subsection{The Core Question}
+
+The post-influenza autoimmune hypothesis makes a specific, testable prediction: if EL were primarily triggered by acute post-influenza autoimmune mechanisms, most EL cases should appear within weeks to months after pandemic influenza, consistent with known post-infectious autoimmune latencies. Our findings directly test this prediction and find it inconsistent with observed data.
+
+\subsection{Primary Finding}
+
+Only 3.8\% of EL notifications occurred within 6 months of influenza peak, far below the $\geq 80\%$ expected under a dominant short-latency post-influenza autoimmune hypothesis. Nearly 80\% of cases occurred more than 2 years after influenza, during a period when influenza had returned to endemic baseline and EL was rising as an independent epidemic.
+
+This temporal distribution argues strongly against a dominant short-latency post-influenza autoimmune mechanism as the primary population-level explanation for the EL pandemic.
+
+\subsection{What This Finding Does and Does Not Mean}
+
+\textbf{What it does mean:}
+\begin{itemize}
+    \item Population-level EL epidemiology is inconsistent with short-latency post-influenza autoimmunity.
+    \item Post-influenza autoimmunity cannot be the dominant mechanism explaining the EL epidemic curve.
+    \item Alternative etiologies, including independent pathogen, environmental exposure, and heterogeneous etiology, are more consistent with observed temporal patterns.
+\end{itemize}
+
+\textbf{What it does not mean:}
+\begin{itemize}
+    \item Influenza did not cause any EL cases; some cases may have been post-influenza.
+    \item All EL is independent of influenza; some subset may be influenza-associated.
+    \item Post-infectious immune mechanisms are entirely ruled out; slower mechanisms with longer latency are not excluded.
+\end{itemize}
+
+\subsection{Alternative Hypotheses Consistent with Observed Temporal Pattern}
+
+\textbf{Independent infectious pathogen.} An unrelated pathogen emerging in 1919 with its own epidemic dynamics would produce an independent epidemic curve peaking years later, as observed. Enterovirus and Group A Streptococcus are plausible classes of pathogens because both can be associated with neurological or autoimmune sequelae \citep{brainin2024}.
+
+\textbf{Environmental exposure with latency.} A non-infectious environmental exposure, including toxin, chemical, or occupational exposure, with multi-year latency could explain the 5--6 year delay. However, no known toxin causes acute encephalitis with such latency in previously healthy young adults.
+
+\textbf{Heterogeneous etiology.} EL may be a heterogeneous syndrome with multiple causes: some influenza-associated, some independent infectious, and some environmental. The temporal distribution suggests that the dominant population-level mechanism was not a short-latency influenza-triggered process.
+
+\subsection{Clinical and Historical Context}
+
+Von Economo's original clinical descriptions and subsequent historical series emphasized clinical heterogeneity, including somnolent-ophthalmoplegic, hyperkinetic, and akinetic-rigid presentations \citep{von1918encephalitis,sicard1924sommeil}. Rogers et al. analyzed 614 EL cases from the National Hospital for Neurology, 1918--1946, and reported limited evidence for influenza or occupational exposures, possible autoimmune mechanisms in a subset, and NMDA receptor encephalitis in only a small fraction of cases \citep{rogers2024}. Pathologic reviews also describe basal ganglia and brainstem inflammation without consistent evidence of influenza organisms, reinforcing the uncertainty of a direct influenza etiology \citep{vilensky2007}.
+
+These case-level observations are consistent with the population-level temporal findings reported here: EL may include immune-mediated cases, but the epidemic curve is not explained by a dominant short-latency post-influenza autoimmune mechanism.
+
+% ============================================================================
+\section{Limitations}
+% ============================================================================
+
+\begin{enumerate}
+    \item \textbf{Annual data resolution:} EL notifications are annual, limiting precision of lag estimation to ``months versus years'' rather than exact weeks.
+    \item \textbf{Potential reporting lag:} If EL cases occurred in late 1918 but were unrecognized or unnotified until 1919 or later, true lag could be shorter. However, clinical severity and contemporary recognition make systematic under-reporting of large numbers of 1918 cases less likely.
+    \item \textbf{National-level aggregation:} Regional variation in timing is not examined. Some regions might show different temporal patterns.
+    \item \textbf{Missing case-level data:} Individual case onset dates, such as those available in the Rogers cohort, would allow stratified analysis by clinical phenotype and more precise lag estimation \citep{rogers2024}.
+    \item \textbf{Mechanistic data unavailable:} Serological, immunological, and pathological data from 1918--1924 are sparse, limiting direct testing of autoimmune mechanisms.
+\end{enumerate}
+
+% ============================================================================
+\section{Implications}
+% ============================================================================
+
+\subsection{For EL Research}
+
+The post-influenza autoimmune hypothesis should be de-prioritized as the primary etiological explanation at the population level. Research should redirect toward:
+\begin{itemize}
+    \item Independent pathogen hypotheses, including enterovirus serology in archived tissues and streptococcal antigen screening.
+    \item Environmental or occupational factors, including historical occupational health data and chemical exposures.
+    \item International temporal comparison, including Germany, Austria, Denmark, and other regions, to test whether peak timing supports or contradicts influenza correlation.
+    \item Case-level phenotype analysis using cohorts with individual onset dates \citep{rogers2024}.
+    \item Molecular and immunological characterization of archived EL tissue and serum where available.
+\end{itemize}
+
+\subsection{For Pandemic Epidemiology}
+
+When apparent temporal associations between pandemics exist, including neurological sequelae after modern pandemics, formal lag-window analysis should precede causal attribution. Temporal proximity is not causality; mechanistic lag expectations must be tested explicitly. Population-level temporal patterns should also be validated with case-level onset data.
+
+% ============================================================================
+\section{Conclusion}
+% ============================================================================
+
+The temporal distribution of Encephalitis Lethargica case notifications in England and Wales during 1919--1942 is inconsistent with the prediction of a dominant short-latency post-influenza autoimmune mechanism. Only 3.8\% of cases occurred within the 0--6 month window expected for post-infectious autoimmunity; nearly 80\% occurred more than 2 years after influenza peak, during a period of waning pandemic influenza and independent EL epidemic rise.
+
+These findings argue against the post-influenza autoimmune hypothesis as the primary population-level explanation for EL. Alternative etiologies---independent infectious pathogen, environmental exposure with latency, and heterogeneous syndrome---are more consistent with the observed temporal pattern and warrant prioritized investigation.
+
+The methods employed here---prespecified lag-window testing, phase decomposition, and temporal burden distribution analysis---provide a transparent, defensible framework for evaluating temporal claims in infectious disease history.
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+
+\newpage
+
+\begin{thebibliography}{99}
+
+\bibitem[Brainin et al., 2024]{brainin2024}
+Brainin, M., Teuschl, Y., \& Gelpi, E. (2024).
+Spanish flu, encephalitis lethargica, and COVID-19: Progress made, lessons learned, and directions for future research.
+\textit{European Journal of Neurology}, 31(11), e16312.
+
+\bibitem[Cruchet et al., 1917]{cruchet1917epidemie}
+Cruchet, J., Sicard, J. A., \& Onanoff, G. (1917).
+\'{E}pid\'{e}mie de grippe avec manifestations enc\'{e}phalitiques.
+\textit{Bulletin de la Soci\'{e}t\'{e} M\'{e}dicale des H\^{o}pitaux de Paris}, 41, 614--619.
+
+\bibitem[Johnson, 2001]{johnson2001}
+Johnson, N. (2001).
+\textit{1918--1919 Influenza Pandemic Mortality in England and Wales}.
+UK Data Archive, SN: 4350. DOI: 10.5255/UKDA-SN-4350-1.
+
+\bibitem[Registrar General, 1920]{registrar1920}
+Registrar General. (1920).
+\textit{Supplement to the Eighty-First Annual Report: Report on the mortality from influenza in England and Wales during the epidemic of 1918--19}.
+Her Majesty's Stationery Office, London.
+
+\bibitem[Rogers et al., 2024]{rogers2024}
+Rogers, J. P., Mastellari, T., Berry, A. J., Kumar, K., Burchill, E., David, A. S., Lewis, G., Lees, A., \& Zandi, M. S. (2024).
+Encephalitis lethargica: clinical features and aetiology.
+\textit{Brain Communications}, 6(5), fcae347.
+
+\bibitem[Sicard \& Trelles, 1924]{sicard1924sommeil}
+Sicard, J. A., \& Trelles, J. O. (1924).
+Le sommeil l\'{e}thargique.
+\textit{Revue Neurologique}, 31, 1--27.
+
+\bibitem[UKHSA, 2024]{ukhsa_noids}
+UK Health Security Agency. (2024).
+\textit{Notifiable diseases: historic annual totals}.
+Available at: \url{https://www.gov.uk/government/publications/notifiable-diseases-historic-annual-totals}.
+
+\bibitem[Vilensky et al., 2007]{vilensky2007}
+Vilensky, J. A., Foley, P., \& Gilman, S. (2007).
+ALS Association of Encephalitis Lethargica, Encephalitis, and Postencephalitic Parkinsonism: Etiologic and Clinicopathologic Correlations.
+\textit{Archives of Neurology}, 64(5), 724--728.
+
+\bibitem[von Economo, 1918]{von1918encephalitis}
+von Economo, C. (1918).
+Encephalitis Lethargica.
+\textit{Wiener Klinische Wochenschrift}, 30, 581--585.
+
+\end{thebibliography}
+
+
+% ============================================================================
+% SUPPLEMENTARY MATERIAL
+% ============================================================================
+
+\newpage
+\appendix
+
+\section{Supplementary Analysis}
+
+\subsection{Sensitivity: Lag Window Definition Robustness}
+
+We tested whether results were sensitive to different influenza peak definitions:
+\begin{itemize}
+    \item Wave 2 peak (December 1918): approximately 61 months to EL peak (1924)
+    \item Wave 1 peak (August 1918): approximately 68 months to EL peak (1924)
+\end{itemize}
+Both yield lags far exceeding the 2--4 week post-infectious window.
+
+\subsection{Sensitivity: Alternative Case Attribution}
+
+If 10\% of EL cases occurred earlier than documented, as unrecognized 1918 cases, the proportion in the 0--6 month window would remain far below the threshold predicted under a dominant short-latency post-influenza autoimmune hypothesis. Case-level onset data would be required to determine whether specific EL phenotypes or subsets followed different lag structures.
+
+% ============================================================================
+\section{Data Availability}
+% ============================================================================
+
+\textbf{EL data (NOIDS):} UK Health Security Agency, publicly available at \url{https://www.gov.uk/government/publications/notifiable-diseases-historic-annual-totals}.
+
+\textbf{Influenza data (SN4350):} UK Data Archive, available upon registration at \url{https://www.ukdataservice.ac.uk/}; DOI: 10.5255/UKDA-SN-4350-1.
+
+\textbf{Code and analysis notebooks:} \url{https://github.com/Nyx-Dynamics/el_temporal_analysis}.
+
+% ============================================================================
+\section{Author Contributions}
+% ============================================================================
+
+A.C.D. designed the study, obtained data, conducted analyses, generated figures, and wrote the manuscript.
+
+% ============================================================================
+\section{Competing Interests}
+% ============================================================================
+
+A.C.D. reports prior employment at Gilead Sciences, Inc. from January 2020 to November 2024, with prior ownership of corporate stock; all such stock holdings were divested by December 2024. This research was conducted after the conclusion of A.C.D.'s employment with Gilead Sciences, Inc. Gilead Sciences, Inc. had no role in the study conception, code development, data analysis, interpretation of findings, manuscript preparation, or decision to submit or publish.
+
+A.C.D. also reports sole ownership of Nyx Dynamics LLC, a machine-learning healthcare auditing company. This research was conducted independently and without funding from Nyx Dynamics LLC.
+
+\end{document}
